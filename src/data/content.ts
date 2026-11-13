@@ -15,7 +15,7 @@ export const HERO = {
   greetingPre: 'Hello, I’m ',
   accent: 'Sumanth',
   rest: 'Venkata',
-  role: 'Senior UI / Front-End Engineer · React · Angular · TypeScript · Micro-Frontends',
+  role: 'Senior Software Engineer · Web Applications · Micro-Frontends · APIs · Microsoft 365 / Power Automate · Federal (CMS)',
   stats: [
     { target: 8, decimals: 0, suffix: '+', label: 'Years experience' },
     { target: 1.3, decimals: 1, suffix: 'M+', label: 'Annual sessions' },
@@ -23,9 +23,9 @@ export const HERO = {
   ] as StatItem[],
   aboutHeading: 'Few lines about me',
   aboutParagraphs: [
-    'I’m a <b>senior front-end engineer</b> with 8 years building fast, accessible, large-scale web applications for enterprise and federally regulated platforms. For the past several years I’ve been the lead front-end engineer on <b>CMS’s QualityNet Platform</b> (with Cadmus Group, formerly Ventera) — a federal healthcare system spanning six mandated programs whose data drives Medicare value-based purchasing and reimbursement decisions worth billions.',
-    'I work primarily in <b>React, Angular, and TypeScript</b> on top of Node.js APIs. Right now I’m architecting a <b>Module Federation micro-frontend platform</b> (Vite) that hosts multiple independently deployable React and Angular apps behind a shared authentication shell and a private design-system / component library. I care deeply about design systems, performance, and accessibility — <b>Section 508 / WCAG</b> is part of how I build, not an afterthought.',
-    'I’m also building <b>AI into real products</b> — integrating LLMs (Anthropic Claude, Google Gemini) with prompt engineering and schema-validated structured outputs. Open to senior, lead, and principal front-end and full-stack roles, remote or in the DC metro area.',
+    'I’m a <b>software engineer</b> with 8 years of professional IT experience delivering enterprise and federal web applications end to end — from UI and APIs through CI/CD, security, and accessibility. Since 2019 I’ve worked on <b>CMS’s QualityNet Platform</b> (with Cadmus Group), a federal healthcare system whose data drives Medicare value-based purchasing and reimbursement decisions worth billions.',
+    'On QualityNet I architected the <b>Module Federation micro-frontend platform</b> (Vite), built the shared component library, authored the Jenkins / Docker pipeline functions, own <b>Section 508 / WCAG</b> compliance, and lead and mentor developers across <b>React and Angular</b> codebases.',
+    'Earlier, I delivered <b>SharePoint Online and Microsoft Flow (now Power Automate)</b> solutions for UnitedHealth Group / Optum — intake forms, tiered approval workflows, configuration-driven routing, template-based document generation, and records retention. I’m also building <b>AI into real products</b> with the Anthropic Claude API, prompt engineering, and schema-validated structured outputs. Open to senior, lead, and principal front-end and full-stack roles, remote or in the DC metro area.',
   ],
 };
 
@@ -33,7 +33,7 @@ export const SECTION = {
   about: {
     bgImage: '/aboutMeBackgroundImage.jpg',
     title: 'About Me',
-    role: 'Professional developer with ~8 years of experience crafting web & front-end applications.',
+    role: 'Software engineer with 8 years of experience delivering enterprise and federal web applications.',
     skillsHeading: 'Technical Skills',
     educationHeading: 'Education',
   },
@@ -74,22 +74,24 @@ export const EXPERIENCE: ExperienceItem[] = [
     bullets: [
       'Architected a <b>Module Federation</b> micro-frontend platform (Vite) hosting multiple independently deployable React and Angular apps behind a shared authentication shell and a private design-system / component library (Storybook).',
       'Lead <b>React</b> development (React 18, Hooks, Context API, Redux, TypeScript) — translating Figma designs into reusable components and data dashboards that consume RESTful APIs.',
-      'Built the React/TypeScript front end for an internal <b>AI-powered semantic document-search</b> tool over CMS policy PDFs — ranked results with source metadata, consuming a vector-search API.',
+      'Built the React + TypeScript (Vite) front end for an internal <b>AI-powered semantic document-search</b> tool over CMS policy and measure PDFs — ranked results with source metadata, consuming a vector-search API (sentence-transformer embeddings + ChromaDB); tested with Vitest and Testing Library.',
       'Deliver and oversee <b>Angular</b> (through v20) reporting/admin apps using RxJS and NgRx.',
       'Cut production build times <b>~5–10×</b> by migrating to esbuild-based tooling; tuned bundling and load performance.',
       'Set front-end standards, run code reviews, and mentor developers; partner closely with UX in Figma.',
       'Front-end CI/CD: reusable Jenkins shared-library functions (Groovy), Docker / AWS ECS, SonarQube, and Section 508 quality gates.',
       'Deliver full <b>Section 508 / WCAG</b> accessibility (JAWS, NVDA, Axe).',
+      'Client-side analytics and real-user monitoring across React and Angular apps — <b>Matomo, Datadog RUM, and New Relic Browser</b> — with router-driven page-view and custom event tracking.',
+      'Engineer RESTful services with <b>Node.js and Express.js</b>; secured access with JWT and handled <b>OAuth 2.0 single sign-on</b> (token storage, refresh, and session expiration) in the shell application.',
     ],
     side: 'left',
   },
   {
-    title: 'Senior React Developer',
+    title: 'SharePoint / Microsoft Flow (Power Automate) Developer',
     company: 'UnitedHealth Group / Optum',
     companySuffix: ' (contract via Pioneer Consulting Services)',
     period: 'Jul 2018 – Feb 2019 • Hartford, CT',
     context:
-      'Built the front end of BEACH (Benefit Eligibility and Coverage Hub), a benefits-browser app for plan coverage, copays, deductibles, and coinsurance.',
+      'Delivered the SharePoint Online, Microsoft Flow, and document layer behind BEACH (Benefit Eligibility and Coverage Hub) — the internal application through which employees raise and track eligibility and coverage requests against health-plan data covering copays, deductibles, and coinsurance.',
     bullets: [
       'Built fast, responsive UIs in <b>React and TypeScript</b> — reduced page-load times 30% and improved Lighthouse scores 20+ points.',
       'Rich data visualizations with <b>AG Grid</b> (large datasets) and <b>AmCharts</b> (analytics).',

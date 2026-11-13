@@ -35,12 +35,12 @@ mkdirSync(CURRENT, { recursive: true });
 const PARITY: Record<string, string[]> = {
   home: [
     'Hello, I’m', 'Sumanth', 'Venkata',
-    'Senior UI / Front-End Engineer · React · Angular · TypeScript · Micro-Frontends',
+    'Senior Software Engineer · Web Applications · Micro-Frontends · APIs · Microsoft 365 / Power Automate · Federal (CMS)',
     'Years experience', 'Annual sessions', 'Faster builds', 'Few lines about me',
     'QualityNet Platform', 'Module Federation', 'Section 508 / WCAG',
   ],
   about: [
-    'About Me', 'Professional developer with ~8 years', 'Technical Skills',
+    'About Me', 'Software engineer with 8 years', 'Technical Skills',
     'Languages', 'Frameworks & Libraries', 'UI & Data Viz', 'Design & UX', 'Architecture',
     'Build & Testing', 'CI/CD & DevOps', 'Analytics', 'GenAI / AI', 'APIs & Web',
     'Accessibility & Compliance', 'Practices & Tools',
@@ -50,7 +50,7 @@ const PARITY: Record<string, string[]> = {
   work: [
     'Experience', 'Overview of my recent work', 'Senior UI / Front-End Engineer',
     'Cadmus Group — CMS', 'Mar 2019 – Present • Reston, VA (Remote)',
-    'Senior React Developer', 'UnitedHealth Group / Optum', 'Jul 2018 – Feb 2019 • Hartford, CT',
+    'SharePoint / Microsoft Flow (Power Automate) Developer', 'UnitedHealth Group / Optum', 'Jul 2018 – Feb 2019 • Hartford, CT',
     'Module Federation', 'AG Grid', 'BEACH',
   ],
   projects: [
