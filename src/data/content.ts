@@ -93,11 +93,13 @@ export const EXPERIENCE: ExperienceItem[] = [
     context:
       'Delivered the SharePoint Online, Microsoft Flow, and document layer behind BEACH (Benefit Eligibility and Coverage Hub) — the internal application through which employees raise and track eligibility and coverage requests against health-plan data covering copays, deductibles, and coinsurance.',
     bullets: [
-      'Built fast, responsive UIs in <b>React and TypeScript</b> — reduced page-load times 30% and improved Lighthouse scores 20+ points.',
-      'Rich data visualizations with <b>AG Grid</b> (large datasets) and <b>AmCharts</b> (analytics).',
-      'Implemented <b>Material UI</b> components and a reusable component library.',
-      'Managed state with <b>Redux</b>; cut initial bundle size 40% with lazy loading and route-based code splitting.',
-      '80%+ unit-test coverage (Jest, React Testing Library, Enzyme) plus Cypress e2e; built supporting Node.js / Express REST APIs.',
+      'Built the intake-to-determination workflow: <b>PowerApps and InfoPath</b> forms feeding <b>Microsoft Flow</b>, with tiered approval routing, status write-back to the case list, and automated Teams / Outlook notifications.',
+      'Externalized the approver matrix into a <b>SharePoint configuration list</b> keyed by cost center, benefit class, and dollar threshold, so HR could re-route approvals and change thresholds without a developer.',
+      'Replaced legacy <b>SharePoint 2010 and 2013 Designer workflows</b> with Flow equivalents built against the configuration lists rather than hard-coded conditions.',
+      'Generated coverage-summary and eligibility letters from a <b>Word template</b> with Quick Parts bound to library columns; Flow created and filed each document by benefit year and employee group.',
+      'Built a document-set and records-library pattern with <b>retention and versioning</b>, and kept every list under the 5,000-item list view threshold with indexed columns, filtered views, and narrow CAML / REST queries.',
+      'Segregated HR and coverage PII through <b>SharePoint group permissions</b> mirroring the Azure AD group structure; produced enrollment and turnaround reporting in Excel Online and SharePoint list views.',
+      'Configured all flows under a dedicated service account, wrote a runbook per flow, and trained two client administrators to take over maintenance.',
     ],
     side: 'right',
   },
@@ -144,7 +146,7 @@ export const SOCIAL = {
 };
 
 const BASE_DESC =
-  'Senior front-end engineer: React, Angular, TypeScript, micro-frontends, AWS, accessibility, and AI-powered web apps.';
+  'Senior software engineer: React, Angular, TypeScript, micro-frontends, APIs, Microsoft 365 / Power Automate, accessibility, and AI-powered web apps.';
 
 export interface RouteMeta {
   title: string;
@@ -154,7 +156,7 @@ export interface RouteMeta {
 
 export const SEO: Record<string, RouteMeta> = {
   '/': {
-    title: 'Sumanth Venkata • Senior Front-End Engineer',
+    title: 'Sumanth Venkata • Senior Software Engineer',
     description: `Sumanth Venkata — ${BASE_DESC}`,
     canonical: 'https://sumanthvenkata.com/',
   },

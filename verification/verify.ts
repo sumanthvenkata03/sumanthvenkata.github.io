@@ -38,11 +38,12 @@ const PARITY: Record<string, string[]> = {
     'Senior Software Engineer · Web Applications · Micro-Frontends · APIs · Microsoft 365 / Power Automate · Federal (CMS)',
     'Years experience', 'Annual sessions', 'Faster builds', 'Few lines about me',
     'QualityNet Platform', 'Module Federation', 'Section 508 / WCAG',
+    'software engineer', 'Power Automate',
   ],
   about: [
     'About Me', 'Software engineer with 8 years', 'Technical Skills',
-    'Languages', 'Frameworks & Libraries', 'UI & Data Viz', 'Design & UX', 'Architecture',
-    'Build & Testing', 'CI/CD & DevOps', 'Analytics', 'GenAI / AI', 'APIs & Web',
+    'Languages', 'Frameworks & Libraries', 'Microsoft 365', 'UI & Data Viz', 'Design & UX', 'Architecture',
+    'Build & Testing', 'CI/CD & Cloud', 'Analytics', 'GenAI / AI', 'APIs & Security',
     'Accessibility & Compliance', 'Practices & Tools',
     'Education', 'University of Central Missouri', 'Anna University',
     'Aug 2016 – Dec 2017', '2012 – 2016',
@@ -51,12 +52,14 @@ const PARITY: Record<string, string[]> = {
     'Experience', 'Overview of my recent work', 'Senior UI / Front-End Engineer',
     'Cadmus Group — CMS', 'Mar 2019 – Present • Reston, VA (Remote)',
     'SharePoint / Microsoft Flow (Power Automate) Developer', 'UnitedHealth Group / Optum', 'Jul 2018 – Feb 2019 • Hartford, CT',
-    'Module Federation', 'AG Grid', 'BEACH',
+    'Module Federation', 'SharePoint configuration list', 'BEACH',
+    'Power Automate', 'OAuth 2.0 single sign-on',
   ],
   projects: [
     'Projects', 'A few things I’ve built end-to-end', 'QualityNet Platform', 'Federal Platform',
     'The Big Screen Index', 'Astro Match', 'AI-Powered Semantic Search (CMS)',
     'Internal project — no public link', 'qualitynet.cms.gov',
+    'ChromaDB', 'Cloudflare R2',
   ],
   contact: [
     'Contact Me', 'sumanth.techie9@gmail.com', '+1 815-496-0803', 'Leesburg, VA', 'Contact Form',
@@ -107,6 +110,9 @@ async function overflowWidth(page: Page): Promise<number> {
     const bodyText = ((await page.evaluate('document.body.textContent')) as string) || '';
     const missing = (PARITY[route.name] ?? []).filter((s) => !bodyText.includes(s));
     add(`[${route.name}] content parity (${PARITY[route.name]?.length ?? 0} snippets)`, missing.length === 0, missing.length ? `MISSING: ${missing.join(' | ')}` : '');
+    if (route.name === 'work') {
+      add('[work] old title "Senior React Developer" absent', !bodyText.includes('Senior React Developer'));
+    }
 
     // responsive screenshots + overflow
     for (const w of WIDTHS) {
@@ -211,25 +217,20 @@ async function overflowWidth(page: Page): Promise<number> {
     add('contact: valid input clears errors', invalidAfter === 0, `${invalidAfter} invalid`);
     await ctx.close();
   }
-  // animations toggle + localStorage persistence (uiSlice + persist middleware)
+  // animations: always on, no user toggle (commit d16d4e0 removed the toggle)
   {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     await page.goto(BASE + '/', { waitUntil: 'networkidle' });
-    const toggle = page.getByRole('switch', { name: /animations/i });
-    const before = await page.evaluate(`document.documentElement.dataset.animations`);
-    await toggle.click();
-    await page.waitForTimeout(200);
-    const after = await page.evaluate(`document.documentElement.dataset.animations`);
-    add('animations: toggle flips data-animations', before !== after, `${before} -> ${after}`);
-    await page.reload({ waitUntil: 'networkidle' });
-    await page.waitForTimeout(300);
-    const afterReload = await page.evaluate(`document.documentElement.dataset.animations`);
-    add('animations: persists across reload', afterReload === after, `${afterReload}`);
+    const switches = await page.getByRole('switch', { name: /animations/i }).count();
+    add('animations: no toggle rendered', switches === 0, `${switches} switches`);
+    const flag = await page.evaluate(`document.documentElement.dataset.animations`);
+    add('animations: always on', flag === 'on', `${flag}`);
     await ctx.close();
   }
 
-  // reduced-motion: animations off, content static & fully visible
+  // reduced-motion: commit d16d4e0 made animations ignore the OS setting, so
+  // reveals still run under reduce — every section must settle fully visible.
   {
     const ctx = await browser.newContext({
       viewport: { width: 1440, height: 900 },
@@ -239,13 +240,36 @@ async function overflowWidth(page: Page): Promise<number> {
     await page.goto(BASE + '/about', { waitUntil: 'networkidle' });
     await page.waitForTimeout(300);
     const bar = await page.locator('[data-testid="scroll-progress"]').count();
-    add('reduced-motion: scroll-progress hidden', bar === 0, `${bar} bars`);
-    const op = await page.evaluate(
-      `(() => { const el = document.querySelector('main h2'); return el ? getComputedStyle(el).opacity : '0'; })()`,
+    add('reduced-motion: scroll-progress present (OS setting ignored)', bar === 1, `${bar} bars`);
+    const sections = page.locator('main section');
+    const sectionCount = await sections.count();
+    for (let i = 0; i < sectionCount; i++) {
+      const section = sections.nth(i);
+      await section.scrollIntoViewIfNeeded();
+      // step through tall sections so every scroll-reveal inside them fires
+      const box = await section.boundingBox();
+      const steps = box ? Math.ceil(box.height / 450) : 0;
+      for (let s = 0; s < steps; s++) {
+        await page.evaluate('window.scrollBy(0, 450)');
+        await page.waitForTimeout(150);
+      }
+    }
+    await page.waitForTimeout(2000); // settle: longest reveal 0.9s + up to ~0.8s stagger
+    const vis = (await page.evaluate(
+      `(() => {
+        const h = document.querySelector('main h2');
+        const els = [...document.querySelectorAll('main [style*="opacity"]')];
+        const hidden = els.filter((el) => getComputedStyle(el).opacity !== '1').length;
+        return { h2: h ? getComputedStyle(h).opacity : '0', reveals: els.length, hidden };
+      })()`,
+    )) as { h2: string; reveals: number; hidden: number };
+    add(
+      'reduced-motion: content fully visible after scroll (opacity 1)',
+      sectionCount > 0 && vis.h2 === '1' && vis.reveals > 0 && vis.hidden === 0,
+      `${sectionCount} sections, h2 opacity ${vis.h2}, ${vis.reveals - vis.hidden}/${vis.reveals} reveals at opacity 1`,
     );
-    add('reduced-motion: content visible (opacity 1)', op === '1', `opacity ${op}`);
     const creditVisible = await page.getByRole('link', { name: /view source/i }).isVisible();
-    add('reduced-motion: footer credit visible (static)', creditVisible);
+    add('reduced-motion: footer credit visible', creditVisible);
     await ctx.close();
   }
   // normal: scroll-progress present

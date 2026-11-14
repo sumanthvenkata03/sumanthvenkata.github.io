@@ -35,7 +35,7 @@ export interface SkillCategory {
   body: string;
 }
 
-/** Categorized skills — 12 cards, original order + text. */
+/** Categorized skills — 13 cards, original order + text. */
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     title: 'Languages',
@@ -43,7 +43,11 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     title: 'Frameworks & Libraries',
-    body: 'React.js (React 18, JSX, Hooks, Context API), Redux, Angular (2–20), Node.js, Express.js, RxJS, NgRx',
+    body: 'React.js (React 18, JSX, Hooks, Context API), Redux, Angular (2–20, standalone components, signals), Node.js, Express.js, RxJS, NgRx',
+  },
+  {
+    title: 'Microsoft 365',
+    body: 'SharePoint Online (lists, libraries, document sets, records retention, permissions, CAML / REST), Microsoft Flow / Power Automate (approvals, Teams & Outlook connectors), PowerApps (canvas apps), InfoPath, Excel Online',
   },
   {
     title: 'UI & Data Viz',
@@ -55,27 +59,27 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     title: 'Architecture',
-    body: 'Micro-Frontends, Module Federation, design system / shared component library, Storybook, SPA & PWA',
+    body: 'Micro-Frontends, Module Federation, design system / shared component library (private npm), Storybook, SPA & PWA, responsive design',
   },
   {
     title: 'Build & Testing',
-    body: 'Vite, esbuild, Webpack, Rollup, Babel, npm · Jest, React Testing Library, Cypress (e2e), Enzyme, Jasmine, Karma, TDD',
+    body: 'Vite, esbuild, Webpack, Rollup, Babel, npm · Jest, Vitest, React Testing Library, Cypress (e2e), Enzyme, Jasmine, Karma, TDD',
   },
   {
-    title: 'CI/CD & DevOps',
-    body: 'Jenkins (Groovy shared libraries), GitHub Actions, Docker, AWS ECS, JFrog Artifactory, SonarQube, Husky / Prettier, Git / GitHub',
+    title: 'CI/CD & Cloud',
+    body: 'Jenkins (Groovy shared libraries), GitHub Actions, Docker, AWS ECS, Cloudflare R2, JFrog Artifactory, SonarQube, Dependabot, Husky / Prettier / lint-staged, npm publishing, Git / GitHub',
   },
   {
     title: 'Analytics',
-    body: 'Matomo, Datadog RUM, New Relic Browser, real-user monitoring, custom event & page-view tracking',
+    body: 'Matomo, Datadog RUM, New Relic Browser, real-user monitoring (RUM), custom event & page-view tracking',
   },
   {
     title: 'GenAI / AI',
-    body: 'LLM integration (Anthropic Claude, Google Gemini), prompt engineering, structured outputs & schema validation, semantic / vector search (consuming embeddings APIs), AI-assisted development (Claude Code)',
+    body: 'LLM integration (Anthropic Claude API, Google Gemini), prompt engineering, structured outputs & schema validation, semantic & vector search (sentence-transformer embeddings, ChromaDB), agentic / AI-assisted development (Claude Code), AI-powered automation pipelines (Puppeteer, GitHub Actions)',
   },
   {
-    title: 'APIs & Web',
-    body: 'RESTful APIs, JSON, AJAX, JWT auth, DOM & JavaScript object model',
+    title: 'APIs & Security',
+    body: 'RESTful APIs (design and integration), JSON, JWT authentication, OAuth 2.0 / SSO session handling, DOM & JavaScript object model',
   },
   {
     title: 'Accessibility & Compliance',
@@ -83,6 +87,6 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     title: 'Practices & Tools',
-    body: 'Agile / Scrum, code reviews, mentoring, Jira',
+    body: 'Agile / Scrum, code reviews, mentoring, technical leadership, runbooks and handoff documentation, Jira, Confluence, Slack / Teams',
   },
 ];
